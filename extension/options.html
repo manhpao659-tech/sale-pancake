@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cài đặt Trợ lý Pancake</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    main { max-width: 760px; margin: 0 auto; padding: 28px 16px 96px; }
+    section h2 { display: flex; align-items: center; gap: 8px; }
+    .step { width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-size: 13px; display: inline-grid; place-items: center; flex: none; }
+    .hint { font-size: 13px; color: var(--muted); }
+    .hint ol { margin: 4px 0 0; padding-left: 20px; }
+    .token-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+    .pages { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    .page-item { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; padding: 10px 12px; border-top: 1px solid var(--border); }
+    .page-item:first-child { border-top: none; }
+    .page-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); }
+    .page-item .manual-token { grid-column: 2 / 4; }
+    .inline { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .inline input[type="number"], .inline select { width: auto; }
+    .check { display: flex; gap: 8px; align-items: center; font-weight: 500; }
+    .check input { width: 18px; height: 18px; accent-color: var(--accent); }
+    .check select { width: auto; flex: none; }
+    .check input[type="number"] { height: auto; flex: none; }
+    .savebar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--surface); border-top: 1px solid var(--border); padding: 12px 16px; }
+    .savebar .inner { max-width: 760px; margin: 0 auto; display: flex; gap: 12px; align-items: center; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 560px) { .grid2, .token-row { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main class="stack">
+    <div class="brand">
+      <img src="icons/icon48.png" alt="" />
+      <div>
+        <h1>Cài đặt Trợ lý Pancake</h1>
+        <p class="muted">Tự đọc hội thoại trên Pancake và tổng hợp vấn đề khách hàng bằng Claude.</p>
+      </div>
+    </div>
+
+    <section class="card stack">
+      <h2><span class="step">1</span>Kết nối Pancake</h2>
+      <div class="hint">
+        Lấy <b>API Access Token</b> của tài khoản Pancake:
+        <ol>
+          <li>Đăng nhập <a href="https://pancake.vn" target="_blank" rel="noopener">pancake.vn</a></li>
+          <li>Bấm vào ảnh đại diện → <b>Cài đặt cá nhân</b> (Personal Settings)</li>
+          <li>Sao chép ô <b>API Access Token</b> rồi dán vào đây</li>
+        </ol>
+      </div>
+      <div class="token-row">
+        <input id="userToken" type="password" autocomplete="off" placeholder="Dán API Access Token của Pancake" />
+        <button id="loadPagesBtn" class="primary">Tải danh sách page</button>
+      </div>
+      <p id="pagesMsg" class="small" hidden></p>
+      <div id="pages" class="pages" hidden></div>
+      <div class="hint">
+        Page chưa có token sẽ được tự tạo khi bấm <b>Tải danh sách page</b> (tài khoản cần là quản trị viên page).
+        Page nào vẫn báo "Thiếu token": vào page đó trên Pancake → <b>Cài đặt → Công cụ</b>, sao chép <b>Page Access Token</b> và dán vào ô của page.
+      </div>
+      <details>
+        <summary class="small">Thêm page thủ công bằng Page ID + Page Token</summary>
+        <div class="grid2" style="margin-top:10px">
+          <input id="manualId" type="text" placeholder="Page ID" />
+          <input id="manualToken" type="password" autocomplete="off" placeholder="Page Access Token" />
+        </div>
+        <div class="row" style="margin-top:8px">
+          <input id="manualName" type="text" placeholder="Tên gợi nhớ (tuỳ chọn)" style="flex:1" />
+          <button id="addManualBtn">Thêm page</button>
+        </div>
+      </details>
+    </section>
+
+    <section class="card stack">
+      <h2><span class="step">2</span>Kết nối Claude API (không bắt buộc)</h2>
+      <div class="hint">
+        <b>Để trống</b>: extension lưu hội thoại vào thư mục Tải về (Downloads/pancake-hoi-thoai), rồi anh mở app Claude gõ <b>/tong-hop-pancake</b> để Claude đọc và viết báo cáo. Dùng gói Claude đang có, không cần nạp credit.
+      </div>
+      <div class="hint">
+        <b>Có API key</b>: extension tự gửi Claude tổng hợp và hiện báo cáo ngay trong Chrome. Tạo API key tại <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a> (cần nạp credit). Key chỉ lưu trong Chrome trên máy này.
+        Chi phí tính theo lượng chữ gửi đi; cuối mỗi báo cáo đều ghi chi phí ước tính để anh theo dõi.
+      </div>
+      <input id="claudeKey" type="password" autocomplete="off" placeholder="sk-ant-..." />
+    </section>
+
+    <section class="card stack">
+      <h2><span class="step">3</span>Lịch chạy tự động</h2>
+      <div class="stack">
+        <label class="check"><input type="radio" name="mode" value="daily" /> Mỗi ngày lúc
+          <select id="dailyHour" aria-label="Giờ chạy hằng ngày"></select>
+          <span class="muted">(tổng hợp từ lần chạy trước đến lúc đó)</span>
+        </label>
+        <label class="check"><input type="radio" name="mode" value="interval" /> Cứ mỗi
+          <input id="intervalHours" type="number" min="1" max="24" style="width:70px" aria-label="Số giờ" /> giờ một lần
+        </label>
+        <label class="check"><input type="radio" name="mode" value="off" /> Tắt, chỉ chạy khi bấm "Tổng hợp ngay"</label>
+      </div>
+      <p class="hint">Chrome cần đang mở thì mới chạy tự động. Nếu lúc đó máy tắt, lần mở Chrome tiếp theo sẽ tự chạy bù.</p>
+    </section>
+
+    <section class="card stack">
+      <h2><span class="step">4</span>Tuỳ chọn</h2>
+      <label class="check"><input id="includeComments" type="checkbox" /> Đọc cả bình luận dưới bài viết (mặc định chỉ đọc tin nhắn inbox)</label>
+      <label class="check"><input id="notify" type="checkbox" /> Hiện thông báo khi có báo cáo mới</label>
+      <div class="inline">
+        <span>Đọc tối đa</span>
+        <input id="maxConv" type="number" min="10" max="1000" step="10" style="width:90px" aria-label="Số hội thoại tối đa mỗi page" />
+        <span>hội thoại mỗi page mỗi lần</span>
+      </div>
+      <div>
+        <label for="business">Giới thiệu ngắn về shop (giúp Claude phân loại đúng hơn)</label>
+        <textarea id="business" placeholder="Ví dụ: Shop bán mỹ phẩm chăm sóc da, sản phẩm chính là serum B5 và kem chống nắng. Giao hàng toàn quốc, đổi trả trong 7 ngày."></textarea>
+      </div>
+    </section>
+  </main>
+
+  <div class="savebar">
+    <div class="inner">
+      <span id="saveMsg" class="small muted">Nhớ bấm Lưu sau khi thay đổi.</span>
+      <span class="spacer"></span>
+      <button id="saveBtn" class="primary">Lưu cài đặt</button>
+    </div>
+  </div>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>

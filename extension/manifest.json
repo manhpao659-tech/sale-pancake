@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Trợ lý Pancake – Tổng hợp hội thoại",
+  "short_name": "Trợ lý Pancake",
+  "version": "1.0.0",
+  "description": "Tự đọc hội thoại khách hàng trên Pancake và dùng Claude tổng hợp vấn đề khách hỏi, khiếu nại, tin chưa trả lời.",
+  "permissions": ["storage", "alarms", "notifications", "downloads"],
+  "host_permissions": ["https://pages.fm/*", "https://api.anthropic.com/*"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": {
+    "default_title": "Trợ lý Pancake",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+  },
+  "options_page": "options.html",
+  "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+}

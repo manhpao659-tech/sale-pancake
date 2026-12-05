@@ -1,0 +1,112 @@
+/* Bộ chọn ngày dùng chung APP TỔNG — MẪU CHUNG (gọn, 1 tháng). Xem datepick.js. Bản React cùng giao diện:
+   portal/src/components/shared/RangeCalendar.jsx. 4 bản giống hệt nhau (HCNS VN · chấm mặt VN · Vận đơn · SALE). */
+.dp-field {
+  --dp-ac: #2563eb; --dp-ac-soft: #eff6ff; --dp-line: #e5e7eb;
+  display: inline-flex; align-items: center; gap: 8px; box-sizing: border-box;
+  min-width: 140px; min-height: 34px; padding: 0 10px; margin: 0;
+  background: #fff; border: 1px solid var(--dp-line); border-radius: 8px;
+  color: #111827; font: inherit; font-size: 13px; cursor: pointer; user-select: none;
+  font-variant-numeric: tabular-nums; transition: border-color .15s, box-shadow .15s;
+}
+.dp-field.dp-range { min-width: 220px; }
+label .dp-field, .f .dp-field { width: 100%; margin-top: 4px; }
+.dp-field:hover { border-color: #c7cbd3; }
+.dp-field:focus-visible, .dp-field.dp-on { outline: none; border-color: var(--dp-ac); box-shadow: 0 0 0 3px rgb(37 99 235 / .15); }
+.dp-field.dp-dis { opacity: .55; pointer-events: none; }
+.dp-field > svg { width: 14px; height: 14px; flex: none; color: #6b7280; }
+.dp-text { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dp-text i, .dp-top i { font-style: normal; color: #9ca3af; margin: 0 8px; }
+.dp-ph { color: #9ca3af; }
+.dp-clear {
+  flex: none; width: 16px; height: 16px; padding: 0; border: 0; border-radius: 50%;
+  background: #c4c8d0; color: #fff; font-size: 12px; line-height: 16px; text-align: center; cursor: pointer;
+}
+.dp-clear:hover { background: #9ca3af; }
+.dp-clear[hidden] { display: none; }
+
+.dp-pop {
+  --dp-ac: #2563eb; --dp-ac-soft: #eff6ff; --dp-in: #dbeafe;
+  position: fixed; z-index: 10000; display: flex; overflow: hidden;
+  background: #fff; color: #111827; border: 1px solid #e5e7eb; border-radius: 12px;
+  box-shadow: 0 8px 30px rgb(0 0 0 / .12);
+  font: 12px/1.3 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.dp-pop button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; margin: 0; padding: 0;
+  min-height: 0; box-shadow: none; text-transform: none; letter-spacing: normal; }
+.dp-side { display: flex; flex-direction: column; width: 104px; padding: 6px; border-right: 1px solid #e5e7eb; box-sizing: border-box; }
+.dp-pop .dp-side button { text-align: left; padding: 6px 10px; border-radius: 7px; font-size: 12px; color: #6b7280; white-space: nowrap; margin-bottom: 1px; }
+.dp-side button:hover { background: #f5f6f8; color: #111827; }
+.dp-side button.on { color: var(--dp-ac); background: var(--dp-ac-soft); font-weight: 600; }
+.dp-main { display: flex; flex-direction: column; }
+.dp-top { display: flex; align-items: center; padding: 8px 12px 0; font-size: 12px; font-weight: 600; }
+.dp-v { padding: 2px 1px 4px; border-bottom: 2px solid transparent; min-width: 74px; }
+.dp-v.dp-cho { border-bottom-color: var(--dp-ac); }
+.dp-cals { display: flex; padding: 4px 10px 2px; }
+.dp-cal { width: 210px; }
+.dp-hd { display: grid; grid-template-columns: 22px 22px 1fr 22px 22px; align-items: center; height: 30px; }
+.dp-hd b { text-align: center; font-size: 12px; font-weight: 700; }
+.dp-hd .dp-ti { cursor: pointer; border-radius: 6px; padding: 3px 0; }
+.dp-hd .dp-ti:hover { background: #f5f6f8; }
+.dp-hd button { height: 22px; border-radius: 6px; color: #6b7280; font-size: 14px; line-height: 1; }
+.dp-hd button:hover { background: #f1f2f5; color: #111827; }
+.dp-cal-thang .dp-hd { grid-template-columns: 26px 1fr 26px; }
+.dp-grid { display: grid; grid-template-columns: repeat(7, 1fr); row-gap: 2px; }
+.dp-w { text-align: center; font-size: 11px; color: #6b7280; padding: 3px 0 5px; }
+.dp-d { height: 28px; border-radius: 6px; font-size: 12px; }
+.dp-d:hover { background: #f1f2f5; }
+.dp-d.dp-x { color: #c0c4cc; }
+.dp-d.dp-hn { box-shadow: inset 0 0 0 1px var(--dp-ac); }
+.dp-d.dp-in { background: var(--dp-in); border-radius: 0; }
+.dp-d.dp-sel { background: var(--dp-ac); color: #fff; font-weight: 600; }
+.dp-d.dp-s { border-radius: 6px 0 0 6px; }
+.dp-d.dp-e { border-radius: 0 6px 6px 0; }
+.dp-d.dp-dis { color: #d1d5db; pointer-events: none; }
+.dp-d.dp-x.dp-in, .dp-d.dp-x.dp-sel { background: none; color: #c0c4cc; font-weight: 400; }
+.dp-mg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px 0; }
+.dp-m { height: 30px; border-radius: 6px; font-size: 12px; white-space: nowrap; }
+.dp-m:hover { background: #f1f2f5; }
+.dp-m.dp-hn { box-shadow: inset 0 0 0 1px var(--dp-ac); }
+.dp-m.on { background: var(--dp-ac); color: #fff; font-weight: 600; }
+.dp-foot { display: flex; align-items: center; gap: 6px; padding: 6px 10px 8px; border-top: 1px solid #e5e7eb; margin-top: auto; }
+.dp-sp { flex: 1; }
+.dp-pop .dp-b { height: 26px; padding: 0 12px; border-radius: 7px; border: 1px solid #e5e7eb !important; background: #fff !important; font-size: 12px; font-weight: 500; color: #6b7280; }
+.dp-b:hover { background: #f5f6f8 !important; }
+.dp-pop .dp-b.dp-pri { background: var(--dp-ac) !important; border-color: var(--dp-ac) !important; color: #fff; }
+.dp-b.dp-pri:hover { filter: brightness(1.08); }
+.dp-pop .dp-b.dp-xoa { color: #b91c1c; }
+
+/* Màn hẹp (điện thoại): các mốc chọn nhanh thành hàng ngang trên cùng. */
+@media (max-width: 480px) {
+  .dp-pop { flex-direction: column; width: calc(100vw - 16px); max-width: 340px; }
+  .dp-side { flex-direction: row; overflow-x: auto; width: auto; padding: 6px; gap: 4px; border-right: 0; border-bottom: 1px solid #e5e7eb; }
+  .dp-pop .dp-side button { padding: 5px 10px; border-radius: 999px; background: #f5f6f8; }
+  .dp-cal { width: 100%; }
+}
+
+/* Mũi tên xuống bên phải ô (như Marketing); ô có nút × thì ẩn mũi tên */
+.dp-caret { width: 14px; height: 14px; flex: none; color: #6b7280; }
+.dp-clear:not([hidden]) ~ .dp-caret { display: none; }
+.dp-m.dp-dis { color: #d1d5db; pointer-events: none; }
+
+/* Kiểu THANH LỌC giống Marketing (data-lui-toi / data-loc): "‹ [📅 Hôm nay · 06/11/2026 → 06/11/2026 ⌄] ›" */
+.dp-nhom { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; vertical-align: middle; }
+.dp-field.dp-loc { min-width: 0; min-height: 0; height: 32px; padding: 0 12px; font-size: 12px; font-weight: 500; }
+.dp-nhom .dp-field.dp-loc, label .dp-field.dp-loc { width: auto; margin-top: 0; max-width: 100%; }
+.dp-loc .dp-text { max-width: 270px; }
+.dp-loc .dp-text i { margin: 0 4px; }
+.dp-nhom > .dp-nav {
+  flex: none; box-sizing: border-box; width: 32px; height: 32px; min-height: 0; padding: 0; margin: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; color: #374151; cursor: pointer; box-shadow: none;
+}
+.dp-nhom > .dp-nav:hover { background: #f3f4f6; }
+.dp-nhom > .dp-nav:disabled { opacity: .4; pointer-events: none; }
+.dp-nhom > .dp-nav svg { width: 16px; height: 16px; }
+/* Điện thoại: cùng cỡ với Marketing trên điện thoại */
+@media (max-width: 767px) {
+  .dp-field.dp-loc { height: 28px; padding: 0 10px; gap: 7px; font-size: 11px; }
+  .dp-loc > svg, .dp-loc .dp-caret { width: 12px; height: 12px; }
+  .dp-nhom > .dp-nav { width: 28px; height: 28px; }
+  .dp-nhom > .dp-nav svg { width: 14px; height: 14px; }
+}

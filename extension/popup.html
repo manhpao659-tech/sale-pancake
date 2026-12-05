@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <title>Trợ lý Pancake</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body { width: 340px; padding: 14px; }
+    .status { display: flex; gap: 8px; align-items: flex-start; }
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .run { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+  </style>
+</head>
+<body class="stack">
+  <div class="brand">
+    <img src="icons/icon48.png" alt="" />
+    <div>
+      <h2>Trợ lý Pancake</h2>
+      <p class="muted small">Tổng hợp vấn đề khách hàng</p>
+    </div>
+  </div>
+
+  <div id="setup" class="notice warn" hidden></div>
+
+  <div class="card stack">
+    <div id="status" class="status small"></div>
+    <p id="next" class="muted small"></p>
+  </div>
+
+  <div class="run">
+    <select id="lookback" aria-label="Khoảng thời gian">
+      <option value="24">24 giờ qua</option>
+      <option value="72">3 ngày qua</option>
+      <option value="168">7 ngày qua</option>
+    </select>
+    <button id="runBtn" class="primary">Tổng hợp ngay</button>
+  </div>
+  <p id="runMsg" class="small" hidden></p>
+
+  <div class="actions">
+    <button id="reportBtn">Xem báo cáo</button>
+    <button id="settingsBtn">Cài đặt</button>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

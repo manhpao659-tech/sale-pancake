@@ -1,0 +1,48 @@
+Bản quyền © 2026 Mạnh Pao (https://github.com/manhpao659-tech)
+Copyright © 2026 Mạnh Pao
+
+SALE · Trợ lý Pancake được chia sẻ theo giấy phép
+Creative Commons Ghi công – Phi thương mại 4.0 Quốc tế (CC BY-NC 4.0).
+Toàn văn giấy phép (bản chính thức): https://creativecommons.org/licenses/by-nc/4.0/legalcode
+
+------------------------------------------------------------------------
+TÓM TẮT DỄ HIỂU (chỉ để đọc nhanh, không thay cho toàn văn giấy phép)
+------------------------------------------------------------------------
+
+ĐƯỢC
+  - Tải về, dùng, chép, chia sẻ lại.
+  - Sửa, thêm bớt, làm bản riêng dựa trên code này.
+  - Với điều kiện: KHÔNG vì mục đích thương mại (xem mục CẤM).
+
+PHẢI
+  - Ghi rõ tác giả: "SALE · Trợ lý Pancake — © Mạnh Pao" kèm đường dẫn về kho gốc.
+  - Nói rõ nếu đã sửa so với bản gốc.
+  - Giữ nguyên file LICENSE này trong bản chép / bản sửa.
+
+CẤM (khi chưa được Mạnh Pao đồng ý bằng văn bản)
+  - Bán code này hoặc bản đã sửa.
+  - Cho thuê, đóng gói thành phần mềm / dịch vụ thu phí.
+  - Dùng vào bất kỳ mục đích thương mại nào khác.
+
+Muốn dùng thương mại: liên hệ Mạnh Pao qua https://github.com/manhpao659-tech để xin phép.
+
+Phần mềm được cung cấp "nguyên trạng", không kèm bảo hành dưới bất kỳ hình thức nào.
+Tác giả không chịu trách nhiệm cho thiệt hại phát sinh khi dùng phần mềm.
+
+------------------------------------------------------------------------
+THƯ VIỆN CỦA BÊN THỨ BA
+------------------------------------------------------------------------
+Một số thư viện kèm trong kho (ví dụ face-api.js và các mô hình nhận diện khuôn mặt
+trong apps/hcns-mn/) thuộc tác giả khác và giữ giấy phép riêng của chúng
+(xem file LICENSE trong thư mục tương ứng). Giấy phép CC BY-NC 4.0 ở trên chỉ áp dụng
+cho phần code do Mạnh Pao viết.
+
+------------------------------------------------------------------------
+ENGLISH SUMMARY
+------------------------------------------------------------------------
+Licensed under CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/legalcode).
+You may use, copy, share and modify this work for non-commercial purposes only,
+provided you credit "SALE · Trợ lý Pancake — © Mạnh Pao" with a link to the original repository,
+indicate changes, and keep this LICENSE file. Selling, renting, offering as a paid
+service, or any other commercial use requires prior written permission from Mạnh Pao.
+Provided "as is", without warranty of any kind.

@@ -1,0 +1,17 @@
+{
+  "name": "pancake-vps-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "App chạy trên VPS: tự đọc hội thoại Pancake và nhờ Claude (gói Claude, không tốn credit API) tổng hợp vấn đề khách hàng từng page",
+  "type": "module",
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "CLAUDE_RETRY_MS=20 node --test test/"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.8.0"
+  }
+}

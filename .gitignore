@@ -1,0 +1,13 @@
+# KHÔNG đưa dữ liệu/bí mật lên git
+vps-app/data/
+**/data/settings.json
+**/data/secret
+**/data/local-password
+*.env
+.env*
+node_modules/
+xem-thu/
+.impeccable/
+.claude/settings.local.json
+.DS_Store
+*.log
